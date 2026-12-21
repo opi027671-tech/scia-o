@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SCIA-O!</title>
+<script>try{var t=localStorage.getItem("pp1t");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="claude:search" content="SCIA-O! è una web app gratuita di pronostici per i weekend di Formula 1: scegli pole, vincitore e podio, guadagni punti e crediti, apri chest giornaliere, collezioni carte di piloti e scuderie e consulti il calendario 2027 con il conto alla rovescia per il prossimo Gran Premio.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
@@ -145,9 +146,10 @@ label{display:block;margin:14px 0 6px;font-weight:600}
 .rs{display:flex;align-items:center;gap:8px;margin:22px 0 2px;font-size:18px}
 .rs .dot{width:12px;height:12px;border-radius:50%}
 .rs span:last-child{margin-left:auto;color:var(--mut);font-size:15px}
-.ci{width:72px;height:72px;flex:none;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.ci{width:72px;height:72px;flex:none;display:block;overflow:visible}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:no-preference){.ci{animation:fl 3.4s ease-in-out infinite}}
+@media (prefers-reduced-motion:no-preference){.ci .fb{animation:fl 3.4s ease-in-out infinite}.ci .sd{animation:sdw 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes sdw{50%{transform:scale(.88);opacity:.7}}
 .dr{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin-top:16px}
 .dr small{display:block;color:var(--mut)}
 .dr .go{margin-top:10px}
@@ -437,7 +439,7 @@ if(t===3)defs+=`<linearGradient id='${id}g' x1='0' y1='1' x2='0' y2='0'><stop of
 let o='';
 if(t===0)o+=`<g transform='rotate(-12 46 24)'><rect x='34' y='4' width='24' height='34' rx='3' fill='#fff' stroke='#15151a' stroke-width='1.5'/><rect x='38' y='10' width='16' height='7' fill='#e10600'/></g><g transform='rotate(11 78 24)'><rect x='66' y='4' width='24' height='34' rx='3' fill='#f3f4f6' stroke='#15151a' stroke-width='1.5'/><rect x='70' y='10' width='16' height='7' fill='#3b82f6'/></g>`;
 if(t>=2)o+=`<circle cx='60' cy='${t===3?50:56}' r='${t===3?54:44}' fill='url(#${id}a)'/>`;
-o+=`<ellipse cx='60' cy='98' rx='46' ry='6' fill='#000' opacity='.25'/><rect x='14' y='54' width='92' height='40' rx='6' fill='url(#${id}n)' ${sk}/>`;
+o+=`<defs><radialGradient id='sp${id}'><stop offset='0' stop-opacity='0.45'/><stop offset='.55' stop-opacity='0.27'/><stop offset='1' stop-opacity='0'/></radialGradient><radialGradient id='sc${id}'><stop offset='0' stop-opacity='0.8'/><stop offset='.55' stop-opacity='0.48'/><stop offset='1' stop-opacity='0'/></radialGradient></defs><g class='sd'><ellipse cx='67' cy='95' rx='64' ry='12' fill='url(#sp${id})'/><ellipse cx='60' cy='95' rx='49' ry='5.4' fill='url(#sc${id})'/></g><g class='fb'><rect x='14' y='54' width='92' height='40' rx='6' fill='url(#${id}n)' ${sk}/>`;
 if(t===1)o+=`<path d='M15 67H105M15 80H105' stroke='${c.s}' stroke-opacity='.4' stroke-width='2'/>`;
 if(t===0)o+=`<rect x='15' y='85' width='90' height='8' fill='url(#${id}p)'/>`;
 o+=`<rect x='30' y='54' width='12' height='40' fill='url(#${id}b)' stroke='${c.s}' stroke-width='1.5'/><rect x='78' y='54' width='12' height='40' fill='url(#${id}b)' stroke='${c.s}' stroke-width='1.5'/>`;
@@ -454,7 +456,7 @@ o+='</g>';
 if(t===2)o+=`<rect x='15' y='55' width='90' height='2.5' rx='1.2' fill='#aee8ff'/>`;
 if(t===2)o+=st(20,30,5,'#bfe9ff')+st(101,24,4,'#fff')+st(106,70,3.5,'#9fe6ff');
 if(t===3)o+=`<path d='M36 22L28 6M84 22L92 6M60 4V-4' stroke='#e6c8ff' stroke-opacity='.55' stroke-width='3' stroke-linecap='round'/>`+st(12,26,5.5,'#ffe58a')+st(108,18,4.5,'#fff')+st(104,64,4,'#e6c8ff')+st(16,68,3.5,'#fff');
-return `<svg class='ci' viewBox='0 -6 120 112' aria-hidden='true'><defs>${defs}</defs>${o}</svg>`}
+return `<svg class='ci' viewBox='0 -6 120 112' aria-hidden='true'><defs>${defs}</defs>${o}</g></svg>`}
 function ico(k){
 const sh=(h,f)=>"#"+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(h.substr(i,2),16)*f)).toString(16).padStart(2,"0")).join("");
 const P=[["#d99a1c","#f6c94a","#8a5a0a"],["#2b3a67","#4a62a8","#e10600"],["#8b5a2b","#a8713a","#5a6470"],["#3b6fd4","#6aa0f5","#d5deea"],["#7b3fc4","#a56df0","#ffd34d"]][k],b=P[0],l=P[1],bd=P[2];
@@ -467,7 +469,7 @@ if(k===1)bk=`<g transform="rotate(-14 30 20)"><rect x="18" y="2" width="22" heig
 if(k===2)dc=[[15,43],[15,58],[51,43],[51,58]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.8" fill="#3a2a14"/><circle cx="${p[0]-.5}" cy="${p[1]-.5}" r=".7" fill="#d9b27a"/>`).join("");
 if(k===3)dc=`<polygon points="33,15 27,22 33,31" fill="#9fd0ff" stroke="#1c3a7a" stroke-width="1"/><polygon points="33,15 39,22 33,31" fill="#5fa0e8" stroke="#1c3a7a" stroke-width="1"/><path d="M27 22h12" stroke="#fff" stroke-opacity=".6"/>`;
 if(k===4){bk=`<circle cx="40" cy="40" r="34" fill="#a56df0" opacity=".25"/><circle cx="40" cy="40" r="24" fill="#d2b3ff" opacity=".2"/>`;dc=`<g transform="translate(42 8)"><polygon points="0,-7 2.2,-2.2 7.5,-1.6 3.6,2 4.6,7 0,4.4 -4.6,7 -3.6,2 -7.5,-1.6 -2.2,-2.2" fill="#ffd34d" stroke="#6b4300" stroke-width="1"/></g><circle cx="8" cy="20" r="2" fill="#ffd34d"/><circle cx="69" cy="26" r="2.5" fill="#fff"/><circle cx="5" cy="50" r="1.6" fill="#fff"/>`}
-return `<svg class="ci" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="gb${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(b,1.2)}"/><stop offset="1" stop-color="${sh(b,.8)}"/></linearGradient><linearGradient id="gl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(l,1.15)}"/><stop offset="1" stop-color="${sh(l,.85)}"/></linearGradient></defs>${bk}<g transform="translate(0 6)"><ellipse cx="42" cy="66" rx="32" ry="6" fill="#000" opacity=".22"/>${ex(BD,sh(b,.6))}<path d="${BD}" fill="url(#gb${k})" stroke="${sh(b,.45)}" stroke-width="1.5"/>${ex(LD,sh(l,.7))}<polygon points="28,13.2 38,13.2 52,5.2 42,5.2" fill="${sh(bd,.8)}"/><path d="${LD}" fill="url(#gl${k})" stroke="${sh(l,.45)}" stroke-width="1.5"/><rect x="28" y="13.2" width="10" height="50.8" fill="${bd}" stroke="${sh(bd,.6)}" stroke-width="1"/><path d="M10 38h46" stroke="${sh(b,.45)}" stroke-width="2"/><path d="M14 27Q15 17 33 16.5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>${dc}<rect x="29" y="33" width="8" height="10" rx="2" fill="#ffd34d" stroke="#6b4300" stroke-width="1.3"/><circle cx="33" cy="37.5" r="1.4" fill="#6b4300"/></g></svg>`}
+return `<svg class="ci" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="gb${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(b,1.2)}"/><stop offset="1" stop-color="${sh(b,.8)}"/></linearGradient><linearGradient id="gl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sh(l,1.15)}"/><stop offset="1" stop-color="${sh(l,.85)}"/></linearGradient></defs>${bk}<g transform="translate(0 6)"><defs><radialGradient id="sp${k}"><stop offset="0" stop-opacity="0.45"/><stop offset=".55" stop-opacity="0.27"/><stop offset="1" stop-opacity="0"/></radialGradient><radialGradient id="sc${k}"><stop offset="0" stop-opacity="0.8"/><stop offset=".55" stop-opacity="0.48"/><stop offset="1" stop-opacity="0"/></radialGradient></defs><g class="sd"><ellipse cx="45" cy="65" rx="42" ry="8" fill="url(#sp${k})"/><ellipse cx="40" cy="65" rx="32" ry="3.5" fill="url(#sc${k})"/></g><g class="fb">${ex(BD,sh(b,.6))}<path d="${BD}" fill="url(#gb${k})" stroke="${sh(b,.45)}" stroke-width="1.5"/>${ex(LD,sh(l,.7))}<polygon points="28,13.2 38,13.2 52,5.2 42,5.2" fill="${sh(bd,.8)}"/><path d="${LD}" fill="url(#gl${k})" stroke="${sh(l,.45)}" stroke-width="1.5"/><rect x="28" y="13.2" width="10" height="50.8" fill="${bd}" stroke="${sh(bd,.6)}" stroke-width="1"/><path d="M10 38h46" stroke="${sh(b,.45)}" stroke-width="2"/><path d="M14 27Q15 17 33 16.5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>${dc}<rect x="29" y="33" width="8" height="10" rx="2" fill="#ffd34d" stroke="#6b4300" stroke-width="1.3"/><circle cx="33" cy="37.5" r="1.4" fill="#6b4300"/></g></g></svg>`}
 const SHOP=[{n:"Chest Base",p:40,m:0,w:WS[0],d:"3 carte"},{n:"Chest Rara",p:120,m:1,w:WS[1],d:"3 carte, almeno 1 Rara o migliore"},{n:"Chest Epica",p:300,m:2,w:WS[2],d:"3 carte, almeno 1 Epica o migliore"}];
 function pickMin(m,w=W){let x=Math.random()*w.slice(m).reduce((a,b)=>a+b,0),s=0;for(let r=m;r<6;r++){s+=w[r];if(x<s){const l=C.filter(c=>c.r===r);return l[Math.random()*l.length|0]}}return C[C.length-1]}
 function buy(i){const t=SHOP[i];if(S.cr<t.p)return;showCh(i+2,()=>{if(S.cr<t.p)return null;S.cr-=t.p;const g=[pick(t.w),pick(t.w),pick(t.w)];if(t.m&&!g.some(c=>c.r>=t.m))g[Math.random()*3|0]=pickMin(t.m,t.w);g.forEach(c=>S.cards[c.n]=(S.cards[c.n]||0)+1);save();out="";draw();return g})}
@@ -803,7 +805,7 @@ function cal(){const g=nextG(),n=new Date();
 return `<h2 class="h">Calendario 2027</h2>${CAL.map(x=>`<div class="rw${x===g?" nx":""}${x.e<n?" past":""}"><span class="rn">${x.i}</span><div><b>${x.n}</b><small>${x.l}</small></div><svg class="tk" viewBox="0 0 64 44" role="img" aria-label="Tracciato ${x.l}"><path d="${TR[x.i-1]}"/></svg><div class="dt">${rg(x)}${x.sp?"<br><em style='margin:0'>Sprint</em>":""}</div></div>`).join("")}<p class="mut">* Gara soggetta a omologazione FIA. Gli orari non sono ancora indicati.</p>`}
 function me(){return `<div class="pn me"><div class="big${cardOf(S.me.av)?' bc':''}">${avH(S.me.av)}</div><h2 class="h" style="margin:8px 0 0">${esc(S.me.nome)}</h2>
 <div class="st"><div><b>${fp(S.pts)}</b><small>punti</small></div><div><b>${fmt(S.cr)}</b><small>crediti</small></div><div><b>${own()}/${C.length}</b><small>carte</small></div></div>
-<button class="go gh" onclick="testCr()">Prova: +5.000.000 crediti</button><button class="go gh" onclick="editP()">Modifica profilo</button><button class="go gh" onclick="logout()">Esci</button></div>`}
+<div style="text-align:left;margin:18px 0 6px"><label>Tema</label><div class="seg" role="group" aria-label="Tema" style="grid-template-columns:repeat(3,1fr);margin:6px 0 0">${[["auto","Automatico"],["light","Chiaro"],["dark","Scuro"]].map(([k,t])=>`<button type="button" aria-selected="${getTheme()===k}" onclick="setTheme('${k}')">${t}</button>`).join("")}</div></div><button class="go gh" onclick="testCr()">Prova: +5.000.000 crediti</button><button class="go gh" onclick="editP()">Modifica profilo</button><button class="go gh" onclick="logout()">Esci</button></div>`}
 function startScr(){return `<div class="hero"><svg class="l" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Logo SCIA-O!"><clipPath id="k"><rect width="96" height="96" rx="22"/></clipPath><g clip-path="url(#k)"><rect width="96" height="96" fill="#e10600"/><rect y="76" width="96" height="20" fill="#fff"/><path d="M0 86h96" stroke="#e10600" stroke-width="20" stroke-dasharray="12 12"/><text x="48" y="62" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="56" fill="#fff">S!</text></g></svg>
 <h1>SCIA<span>-O!</span></h1><p class="sub">Pronostica la F1 con i tuoi amici</p>
 <div class="acts"><button class="go dk" onclick="guest()">Accedi come ospite</button>
@@ -826,6 +828,9 @@ const TO=["Mercedes","Ferrari","Red Bull","McLaren","Racing Bulls","Alpine","Haa
 function avCards(){const ti=c=>TO.indexOf(c.t==="Scuderia"?c.n:teamOf(c.n)),o=C.filter(c=>S.cards[c.n]).sort((x,y)=>ti(x)-ti(y)||(x.t==="Scuderia"?0:1)-(y.t==="Scuderia"?0:1)||y.r-x.r||C.indexOf(x)-C.indexOf(y));return `<label>Le tue carte</label>`+(o.length?`<div class="avs">${o.map(c=>{const a="card:"+c.n;return `<button type="button" class="av3 avk" data-a="${esc(a)}" aria-label="${esc(c.n)}" title="${esc(c.n)}" aria-pressed="${a===av}" onclick="setAv(this.dataset.a)">${avH(a)}</button>`}).join("")}</div>`:`<p class="mut" style="margin-top:0">Sblocca carte dalle chest per usarle come icona.</p>`)}
 function saveP(){const n=document.getElementById("nm").value.trim();if(!n){document.getElementById("nm").focus();return}S.me={nome:n,av};S.acct=S.acct||"guest";edit=false;save();draw()}
 function editP(){edit=true;draw()}
+function getTheme(){try{const t=localStorage.getItem("pp1t");return t==="light"||t==="dark"?t:"auto"}catch(e){return window.__th||"auto"}}
+function setTheme(t){window.__th=t;try{if(t==="auto")localStorage.removeItem("pp1t");else localStorage.setItem("pp1t",t)}catch(e){}
+if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);draw()}
 let lo=false;
 function logout(){lo=true;drawLo()}
 function closeLo(){lo=false;drawLo()}

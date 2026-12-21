@@ -729,7 +729,7 @@ const api=p=>get(p+".json?limit=100");
 function retry(){lvs=rsm=mom="";RS=MO=null;draw()}
 const redraw=()=>{if(sub===3&&v==="home"){document.querySelector("#sbox .sx")?pickD(sd):draw()}};
 async function live(){if(lvs)return;lvs="Cerco i dati aggiornati…";try{
-const d=(await api("current/driverstandings")).StandingsTable.StandingsLists[0],c=(await api("current/constructorstandings")).StandingsTable.StandingsLists[0],g=(await api("current/last/results")).RaceTable.Races[0];
+const d=(await api("2026/driverstandings")).StandingsTable.StandingsLists[0],c=(await api("2026/constructorstandings")).StandingsTable.StandingsLists[0],g=(await api("2026/last/results")).RaceTable.Races[0];
 LV={d:d.DriverStandings,c:c.ConstructorStandings,g};lvs=`Aggiornato al round ${d.round} del ${d.season}.`;redraw();
 const y=+d.season,m={};for(let r=1;r<=+d.round;r++){const k="st_"+y+"_"+r;let l=null;try{l=JSON.parse(localStorage.getItem(k))}catch(e){}
 if(!l){await new Promise(z=>setTimeout(z,400));l=(await api(y+"/"+r+"/driverstandings")).StandingsTable.StandingsLists[0].DriverStandings.map((x,i)=>[x.Driver.code||x.Driver.familyName.slice(0,3).toUpperCase(),+x.position||i+1]);try{localStorage.setItem(k,JSON.stringify(l))}catch(e){}}
@@ -750,27 +750,39 @@ function extra(){const r=rank(),av=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const rows=r.map(([n,c,s,p])=>{const j=p.slice(1).map((x,i)=>p[i]-x);return [n,av(p).toFixed(1),p.filter(x=>x===1).length,p.filter(x=>x<=3).length,p.filter(x=>x<=10).length,(p[0]-p.at(-1)>0?"+":"")+(p[0]-p.at(-1)),"+"+Math.max(0,...j),j.filter(x=>x).length]});
 const duel=Object.entries(TEAMS).map(([t,[a,b]])=>{const A=ST.find(x=>x[0]===a),B=ST.find(x=>x[0]===b);if(!A||!B)return null;let x=0,y=0;A[3].forEach((v,i)=>{const w=B[3][A[2]+i-B[2]];if(w){v<w?x++:y++}});return [t,a+" "+x,y+" "+b]}).filter(Boolean);
 return `<h3>Analisi della classifica</h3>${tbl(["Pilota","Media","GP 1°","GP top 3","GP top 10","Saldo","Salto max","Cambi"],rows)}<h3>Sfida tra compagni</h3><p class="mut">Quante volte ognuno è stato davanti in classifica.</p>${tbl(["Team","Pilota","Pilota"],duel)}<h3>Numeri delle gare</h3>${RS?tbl(["Pilota","Punti GP","Vitt.","Podi","Pole*","Giri veloci","Ritiri","Arrivo medio","Griglia media","Posti presi"],RS):`<p class="mut">${rsm||"Disponibili solo con il collegamento ai dati (sul tuo sito)."}</p>`}<p class="mut">*Pole: partenze dal primo posto. Le gare Sprint non sono incluse.</p>`}
-async function results(){if(rsm)return;rsm="Carico i risultati delle gare…";try{const m={};let o=0,t=1;while(o<t){const d=await get("current/results.json?limit=100&offset="+o);t=+d.total;o+=100;
+async function results(){if(rsm)return;rsm="Carico i risultati delle gare…";try{const m={};let o=0,t=1;while(o<t){const d=await get("2026/results.json?limit=100&offset="+o);t=+d.total;o+=100;
 for(const g of d.RaceTable.Races)for(const x of g.Results){const n=x.Driver.code||x.Driver.familyName,a=m[n]||(m[n]={p:0,w:0,pd:0,po:0,f:0,r:0,a:0,g:0,n:0,gn:0,d:0});a.n++;a.p+=+x.points;a.a+=+x.position;if(x.position==="1")a.w++;if(+x.position<=3)a.pd++;if(x.grid==="1")a.po++;if(x.FastestLap&&x.FastestLap.rank==="1")a.f++;if(x.positionText==="R")a.r++;if(+x.grid){a.g+=+x.grid;a.gn++;a.d+=x.grid-x.position}}}
 RS=Object.entries(m).sort((x,y)=>y[1].p-x[1].p).map(([n,a])=>[n,a.p,a.w,a.pd,a.po,a.f,a.r,(a.a/a.n).toFixed(1),a.gn?(a.g/a.gn).toFixed(1):"-",a.d])}catch(e){rsm="Risultati non caricati: tocca Ricarica i dati."}redraw()}
 let MO=null,mom="",LAPS=null,lapN="";
 const J=get;
 const cd3=d=>d.code||d.familyName;
-async function pages(p,key){const out=[];let o=0,t=1;while(o<t){const d=await J("current/"+p+".json?limit=100&offset="+o);t=+d.total;o+=100;for(const g of d.RaceTable.Races)out.push(...g[key])}return out}
+async function pages(p,key){const out=[];let o=0,t=1;while(o<t){const d=await J("2026/"+p+".json?limit=100&offset="+o);t=+d.total;o+=100;for(const g of d.RaceTable.Races)out.push(...g[key])}return out}
 async function more(){if(mom)return;mom="Carico qualifiche, Sprint e pit stop…";MO={};
 try{const m={};for(const x of await pages("qualifying","QualifyingResults")){const a=m[cd3(x.Driver)]||(m[cd3(x.Driver)]=[0,0,0,0,99]),p=+x.position;a[0]++;a[1]+=p;if(p===1)a[2]++;if(p<=10)a[3]++;a[4]=Math.min(a[4],p)}
 MO.q=Object.entries(m).map(([n,a])=>[n,+(a[1]/a[0]).toFixed(1),a[2],a[3],a[4]]).sort((x,y)=>x[1]-y[1])}catch(e){}redraw();
 try{const m={};for(const x of await pages("sprint","SprintResults")){const a=m[cd3(x.Driver)]||(m[cd3(x.Driver)]=[0,0,0]);a[0]+=+x.points;if(x.position==="1")a[1]++;if(+x.position<=3)a[2]++}
 MO.s=Object.entries(m).map(([n,a])=>[n,...a]).sort((x,y)=>y[1]-x[1])}catch(e){}redraw();
-try{MO.p=(await J("current/last/pitstops.json?limit=100")).RaceTable.Races[0].PitStops.map(x=>[x.driverId.replace(/_/g," "),x.stop,x.lap,x.duration])}catch(e){}
+try{MO.p=(await J("2026/last/pitstops.json?limit=100")).RaceTable.Races[0].PitStops.map(x=>[x.driverId.replace(/_/g," "),x.stop,x.lap,x.duration])}catch(e){}
 mom="Qualcosa non si è caricato: tocca Ricarica i dati.";redraw()}
-async function laps(id){lapN=id;LAPS=null;if(!id){redraw();return}try{LAPS=(await J("current/last/drivers/"+id+"/laps.json?limit=100")).RaceTable.Races[0].Laps.map(l=>[l.number,l.Timings[0].position,l.Timings[0].time])}catch(e){lapN=""}redraw()}
+async function laps(id){lapN=id;LAPS=null;if(!id){redraw();return}try{LAPS=(await J("2026/last/drivers/"+id+"/laps.json?limit=100")).RaceTable.Races[0].Laps.map(l=>[l.number,l.Timings[0].position,l.Timings[0].time])}catch(e){lapN=""}redraw()}
 function moreBox(){const sec=(t,head,rows)=>`<h3>${t}</h3>${rows&&rows.length?tbl(head,rows):`<p class="mut">${mom}</p>`}`;
 const res=LV&&LV.g?LV.g.Results:[];
 return sec("Qualifiche",["Pilota","Media","Pole","In top 10","Migliore"],MO&&MO.q)+sec("Sprint",["Pilota","Punti","Vittorie","Podi"],MO&&MO.s)+sec("Pit stop, ultima gara",["Pilota","Sosta","Giro","Tempo in pit lane (s)"],MO&&MO.p)+
 sec("Giro più veloce, ultima gara",["Pilota","Tempo","Al giro"],res.filter(x=>x.FastestLap).sort((a,b)=>a.FastestLap.rank-b.FastestLap.rank).map(x=>[cd3(x.Driver),x.FastestLap.Time.time,x.FastestLap.lap]))+
 `<h3>Tutti i giri di un pilota</h3>${res.length?`<select aria-label="Pilota" onchange="laps(this.value)"><option value="">Scegli un pilota</option>${res.map(x=>`<option value="${esc(x.Driver.driverId)}"${x.Driver.driverId===lapN?" selected":""}>${esc(x.Driver.familyName)}</option>`).join("")}</select>${LAPS?tbl(["Giro","Posizione","Tempo"],LAPS):""}`:`<p class="mut">${mom}</p>`}`}
-function stats(){live();if(lvl==="e"){results();more()}return `<button class="go gh" style="margin:0 0 12px" onclick="retry()">Ricarica i dati</button><div class="chips" style="margin-bottom:12px">${[["p","Principianti"],["e","Esperti"]].map(([k,t])=>`<button class="chip" aria-pressed="${lvl===k}" onclick="setL('${k}')">${t}</button>`).join("")}</div>${lvl==="p"?beginner():expert()}`}
+let yr="2026",gr=0,GR=null;
+function setY(x){yr=x;draw()}
+async function race(r){gr=r;GR=null;redraw2();if(!r)return;const one=async(p,k)=>{try{const x=(await get("2026/"+r+"/"+p+".json?limit=100")).RaceTable.Races[0];return x?x[k]:[]}catch(e){return null}};
+const out={r:await one("results","Results"),q:await one("qualifying","QualifyingResults"),s:await one("sprint","SprintResults"),p:await one("pitstops","PitStops")};if(gr===r){GR=out;redraw2()}}
+const redraw2=()=>{if(sub===3&&v==="home"){const y=scrollY;draw();scrollTo(0,y)}};
+const yearBar=()=>`<div class="seg" style="grid-template-columns:1fr 1fr">${["2026","2027"].map(y=>`<button aria-selected="${yr===y}" onclick="setY('${y}')">${y}</button>`).join("")}</div>`;
+function raceBox(){const sec=(t,head,a,map)=>`<h3>${t}</h3>`+(!a?`<p class="mut">Non caricato: scegli di nuovo la gara.</p>`:a.length?tbl(head,a.map(map)):`<p class="mut">Nessun dato per questa gara.</p>`);
+return `<div class="pn" id="gbox" style="margin-top:12px"><h3>Gara per gara 2026</h3><select aria-label="Gara" onchange="race(+this.value)"><option value="0">Scegli una gara</option>${SG.map((g,i)=>`<option value="${i+1}"${gr===i+1?" selected":""}>Round ${i+1} · ${g}</option>`).join("")}</select>${!gr?"":!GR?`<p class="mut">Carico la gara…</p>`:
+sec("Gara",["Pilota","Punti","Arrivo","Partenza","Giri","Tempo o stato"],GR.r,x=>[cd3(x.Driver),x.points,x.positionText,x.grid,x.laps,x.Time?x.Time.time:x.status])+
+sec("Qualifica",["Pilota","Pos.","Q1","Q2","Q3"],GR.q,x=>[cd3(x.Driver),x.position,x.Q1||"-",x.Q2||"-",x.Q3||"-"])+
+sec("Sprint",["Pilota","Punti","Arrivo"],GR.s,x=>[cd3(x.Driver),x.points,x.positionText])+
+sec("Pit stop",["Pilota","Sosta","Giro","Secondi"],GR.p,x=>[x.driverId.replace(/_/g," "),x.stop,x.lap,x.duration])}</div>`}
+function stats(){if(yr==="2027")return yearBar()+`<div class="pn" style="text-align:center;padding:48px 18px"><div style="font-size:48px">🏁</div><h3>Statistiche 2027</h3><p class="mut">In arrivo</p></div>`;live();if(lvl==="e"){results();more()}return yearBar()+`<button class="go gh" style="margin:0 0 12px" onclick="retry()">Ricarica i dati</button><div class="chips" style="margin-bottom:12px">${[["p","Principianti"],["e","Esperti"]].map(([k,t])=>`<button class="chip" aria-pressed="${lvl===k}" onclick="setL('${k}')">${t}</button>`).join("")}</div>${lvl==="p"?beginner():expert()}${raceBox()}`}
 function expert(){const X=r=>14+(r-1)*30,Y=p=>30+(p-1)*16,d=ST.find(a=>a[0]===sd),p=d[3];
 const line=([n,c,s,q])=>`<polyline points="${q.map((v,i)=>X(s+i)+","+Y(v)).join(" ")}" fill="none" stroke="${c}" stroke-width="${n===sd?5:2}" opacity="${n===sd?1:.22}"/><text x="${X(ST.reduce((m,a)=>Math.max(m,a[2]+a[3].length-1),1))+10}" y="${Y(q[q.length-1])+4}" font-size="11" font-weight="700" fill="${c}">${n}</text>`;
 return `<div class="pn" id="sbox"><h3>Mondiale piloti ${SY}</h3><p class="mut">${lvs}</p><p class="mut">Tocca un pilota. Scorri il grafico di lato.</p><div class="chips" style="gap:5px">${ST.map(a=>`<button class="chip" style="padding:5px 9px;font-size:13px" aria-pressed="${a[0]===sd}" onclick="pickD('${a[0]}')">${a[0]}</button>`).join("")}</div>

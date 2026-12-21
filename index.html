@@ -752,18 +752,20 @@ function guest(){ask=true;out="";draw()}
 /* ===== Accesso con Google (Google Identity Services) =====
    Incolla qui il tuo Client ID (vedi ISTRUZIONI-Google.md). */
 const GCID="529095332532-4mea92nnq2nakuc4o4etsuomig0jde38.apps.googleusercontent.com";
-let gInit=false;
-function initG(){const el=document.getElementById("gbtn");if(!el||GCID.indexOf("INSERISCI")===0)return;
-const g=window.google&&google.accounts&&google.accounts.id;if(!g)return;
-if(!gInit){g.initialize({client_id:GCID,callback:onCred,ux_mode:"popup"});gInit=true}
-el.innerHTML="";g.renderButton(el,{theme:"outline",size:"large",shape:"pill",text:"signin_with",locale:"it",width:Math.min(400,el.offsetWidth||300)})}
+let gTok=null;
+function initG(){const o=window.google&&google.accounts&&google.accounts.oauth2;if(gTok||!o||GCID.indexOf("INSERISCI")===0)return;
+gTok=o.initTokenClient({client_id:GCID,scope:"openid profile",callback:onTok,error_callback:e=>{if(e&&e.type==="popup_failed_to_open"){out="Il browser ha bloccato la finestra di Google. Consenti i popup e riprova.";draw()}}})}
+function onTok(r){if(!r||r.error||!r.access_token){out="Accesso con Google non riuscito. Riprova.";draw();return}
+fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+r.access_token}}).then(x=>x.json()).then(j=>{if(!j||!j.sub)throw 0;gLogin(j)}).catch(()=>{out="Accesso con Google non riuscito. Riprova.";draw()})}
 function onCred(r){try{const b=r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");const j=JSON.parse(decodeURIComponent(atob(b).split("").map(c=>"%"+c.charCodeAt(0).toString(16).padStart(2,"0")).join("")));if(!j.sub)throw 0;gLogin(j)}catch(e){out="Accesso con Google non riuscito. Riprova.";draw()}}
 function gLogin(j){let d=null;try{d=JSON.parse(localStorage.getItem("pp1g_"+j.sub))}catch(e){}
 const base={cr:10,pts:0,cards:{},day:{c:"",k:""},me:null,pred:null};
 S=d?Object.assign(base,d):Object.assign(base,{me:{nome:String(j.given_name||j.name||"Pilota").slice(0,16),av:AV[0]},rb1:1});
 S.acct="google";S.gid=j.sub;if(!S.me)S.me={nome:String(j.given_name||"Pilota").slice(0,16),av:AV[0]};
 P=Object.assign({pole:"",win:"",p2:"",p3:"",rest:[],sc:"",rt:"",rf:""},S.pred||{});normRest();ask=false;edit=false;out="";v="home";sub=0;save();draw();scrollTo(0,0)}
-function gg(){out=GCID.indexOf("INSERISCI")===0?"Manca il Client ID di Google: segui ISTRUZIONI-Google.md e incollalo nel file. Intanto puoi entrare come ospite.":"Il pulsante di Google non si è caricato. Controlla la connessione e riprova.";draw()}
+function gg(){if(GCID.indexOf("INSERISCI")===0){out="Manca il Client ID di Google: segui ISTRUZIONI-Google.md e incollalo nel file. Intanto puoi entrare come ospite.";draw();return}
+initG();if(!gTok){out="Il pulsante di Google non si è caricato. Controlla la connessione e riprova.";draw();return}
+out="";gTok.requestAccessToken({prompt:"select_account"})}
 draw();
 </script>
 </body>

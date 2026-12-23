@@ -71,7 +71,8 @@ select,input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--l
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .st div{background:var(--bg);border-radius:12px;padding:10px}.st b{display:block;font-size:22px}.st small{color:var(--mut)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(10px)}
-nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{position:relative}nav button u{position:absolute;top:8px;left:calc(50% + 10px);width:10px;height:10px;border-radius:50%;background:#ffd21a;border:2px solid var(--nav)}
 nav button{border:0;background:none;padding:10px 4px 8px;color:var(--mut);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button[aria-current="page"]{color:var(--red)}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -587,7 +588,7 @@ body.pad .nsh.ndt .ndc .ci{width:min(40vw,32vh,400px);height:min(40vw,32vh,400px
 @keyframes neve{to{background-position:0 372px,31px 407px,0 0}}
 #bupd{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;height:46px;padding:6px 0 0;border:2px solid #111;border-radius:11px;background:linear-gradient(#ff3b2f,#b30500);color:#fff;box-shadow:0 3px 0 #111;transform:skewX(-6deg)}
 #bupd i{width:28px;height:15px;border:1.5px solid #111;border-radius:2px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px}
-#bupd span{font:italic 700 13px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.08em}
+#bupd span{font:italic 700 11px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:0}
 #bupd u{position:absolute;top:-6px;right:-6px;width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:#ffd21a}
 #upd{position:fixed;inset:0;z-index:55;background:radial-gradient(circle at 50% 0,#c1121f,#3a0509 45%,#0c0c11 80%);color:#fff}
 #upd>div{height:100%;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
@@ -604,6 +605,14 @@ body.pad .nsh.ndt .ndc .ci{width:min(40vw,32vh,400px);height:min(40vw,32vh,400px
 #upd article{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:14px;background:#1b1c25;border-left:7px solid var(--c)}
 #upd article i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--c);font:normal 24px sans-serif}
 #upd article p{margin:0;font-weight:600}
+.nz{margin-bottom:12px;padding:14px 16px;border-radius:14px;background:#1b1c25}
+.nz em{margin:0;font-size:12px}.nz em.voce{background:#ffd21a;color:#111}
+.nz h3{margin:8px 0 4px;font:700 26px/1.1 "Barlow Condensed",Impact,sans-serif}.nz p{margin:0 0 8px}.nz small{opacity:.75}.nz a{color:#ffd21a}
+.ver{display:block;width:100%;text-align:left;margin-bottom:14px}.ver .piu{display:block;margin-top:8px}
+#upd .intro{margin:0 2px;font-weight:600}#upd.pg header{min-height:64px}
+.casa{flex:none;margin-left:auto;display:grid;place-items:center;width:44px;height:40px;padding:0;border:0;border-radius:8px;background:#3b4566;color:#fff;box-shadow:0 3px 0 #000}.casa svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ntop .casa{margin-left:8px}
+#upd header .casa{font-size:0;width:44px}
+.stato{margin:0 2px 12px;font-weight:600;opacity:.8}
 .lavori{margin-top:18px;text-align:center;padding:12px;border:2px dashed #ffd21a;border-radius:14px;color:#ffd21a;font-weight:700}
 @media (prefers-reduced-motion:no-preference){#upd article{animation:entra .4s ease-out var(--r) backwards}}
 @keyframes entra{from{opacity:0;translate:40px 0}}
@@ -784,7 +793,7 @@ function chT(i,n,d,btn){ndI[i]=[n,d,btn];return `<div class="cht" role="button" 
 let ngz=0,ngx=0,ndet=-1,ndI={};
 function nDet(){const i=ndet,[n,d,btn]=ndI[i],W0=i===1?W:i>1&&i<5?WS[i-2]:null,riga=(nome,col,v)=>`<span class="pr" style="--c:${col}"><i></i>${nome}<b>${String(v).replace(".",",")}%</b></span>`,pr=i===0?"Da 10 a 30 crediti":i===5?TIER.map(t=>riga(t[0],t[2],t[1])).join(""):i===6?oddsE().map(t=>riga(t[0],t[2],t[1])).join(""):R.map((r,k)=>riga(r,RC[k],W0[k])).join("");
 const act=(btn.match(/onclick="([^"]+)"/)||[])[1],off=/ disabled/.test(btn);
-return `<div class="nsh ndt" style="--k:${["#d99a00","#e10600","#b0712f","#2f7de1","#8a3fd1","#0c9c89","#a3147a"][i]}"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;draw()">‹</button><h2></h2><span>${fmt(S.cr)} CR</span></div><div class="ndb"><div class="nastro">★ Chest ${i<2?"giornaliera":i<5?"normale":"dei titoli"} ★</div><h3>${n}</h3><div class="chip">${d.split(/, /).map(x=>`<span>${x}</span>`).join("")}</div><details><summary>? Probabilità ricompense</summary><p>${pr}</p></details><div class="ndc nor">${ico(i)}<i class="podio"></i></div>${out?`<div class="msg">${out}</div>`:""}${btn}</div></div>`}
+return `<div class="nsh ndt" style="--k:${["#d99a00","#e10600","#b0712f","#2f7de1","#8a3fd1","#0c9c89","#a3147a"][i]}"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;draw()">‹</button><h2></h2><span>${fmt(S.cr)} CR</span><button class="casa" type="button" aria-label="Home" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 9.5V21H10v-6h4v6h4.500V9.5"/></svg></button></div><div class="ndb"><div class="nastro">★ Chest ${i<2?"giornaliera":i<5?"normale":"dei titoli"} ★</div><h3>${n}</h3><div class="chip">${d.split(/, /).map(x=>`<span>${x}</span>`).join("")}</div><details><summary>? Probabilità ricompense</summary><p>${pr}</p></details><div class="ndc nor">${ico(i)}<i class="podio"></i></div>${out?`<div class="msg">${out}</div>`:""}${btn}</div></div>`}
 function chest(){const a=crLeft()===0,b=kLeft()===0;
 const list=ngz===2?offerte():ngz?
 SHOP.map((t,i)=>chT(i+2,t.n,t.d,`<button class="go" ${S.cr<t.p?"disabled":""} onclick="buy(${i})">${S.cr<t.p?"Ti mancano "+fmt(t.p-S.cr):t.p+" crediti"}</button>`)).join('')+
@@ -796,7 +805,7 @@ const tab=(i,t)=>`<button aria-pressed="${ngz===i}" onclick="ngz=${i};ngx=0;ndet
 if(ndet>=10){const h=ndet===14?xmDet():offDet(ndet-10);if(h)return h;ndet=-1}
 if(ndet>=0&&ndI[ndet])return nDet();
 setTimeout(()=>{const r=document.querySelector('.ngr');if(r)r.scrollLeft=ngx});
-return `<div class="nsh"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;sub=0;draw()">‹</button><h2>Negozio</h2><span>${fmt(S.cr)} CR</span></div><div class="ngz"><div class="ngm">${tab(0,ico(0)+'Chest giornaliere')}${tab(1,ico(3)+'Chest normali')}${tab(2,ico(4)+'Offerte temporanee'+(offStato().l.some(e=>e.nuova)?'<em class="nv">Nuovo</em>':''))}<button onclick="chIntro(1)">📖 Guida</button></div><div class="ngr" onscroll="ngx=this.scrollLeft">${list}</div></div>${out?`<div class="msg">${out}</div>`:""}<button class="go gh" onclick="demoPack()">Anteprima apertura (non salva carte)</button></div>`}
+return `<div class="nsh"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;sub=0;draw()">‹</button><h2>Negozio</h2><span>${fmt(S.cr)} CR</span><button class="casa" type="button" aria-label="Home" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 9.5V21H10v-6h4v6h4.500V9.5"/></svg></button></div><div class="ngz"><div class="ngm">${tab(0,ico(0)+'Chest giornaliere')}${tab(1,ico(3)+'Chest normali')}${tab(2,ico(4)+'Offerte temporanee'+(offStato().l.some(e=>e.nuova)?'<em class="nv">Nuovo</em>':''))}<button onclick="chIntro(1)">📖 Guida</button></div><div class="ngr" onscroll="ngx=this.scrollLeft">${list}</div></div>${out?`<div class="msg">${out}</div>`:""}<button class="go gh" onclick="demoPack()">Anteprima apertura (non salva carte)</button></div>`}
 function chest0(){const L=crLeft(),a=L===0,b=kLeft()===0;
 return `<div class="pn"><h3>Chest giornaliere</h3>
 <div class="dr">${ico(0)}<div><b>Chest crediti</b><small>Da 10 a 30 crediti</small><button class="go" id="crb" ${a?"disabled":""} onclick="openC()">${a?cdTxt():"Apri la chest crediti"}</button></div></div>
@@ -1040,13 +1049,13 @@ function offerte(){const ora=Date.now();return xmCarta()+offStato().l.map(e=>{if
 return `<div class="cht off" role="button" tabindex="0" onclick="ndet=${10+k};draw()" style="--k:${["#b0712f","#2f7de1","#8a3fd1","#0c9c89"][f.i]}"><i class="tag" data-exp="${e.exp}">⏱ ${ms/36e5|0}h ${(ms%36e5)/6e4|0}m</i><b>${f.n}</b><div class="art"><div class="pila"><span>${ic}</span><span>${ic}</span><span>${ic}</span></div><em class="qta">×${f.q}</em></div><em class="sconto">−${Math.round((1-f.p/pieno)*100)}%</em><button class="go" ${no?"disabled":""}>${e.preso?"✓ Presa":fin?"Titoli finiti":`<s>${fmt(pieno)}</s><span>${fmt(f.p)} CR</span>`}</button>${!e.preso&&!fin&&S.cr<f.p?`<u>Ti mancano ${fmt(f.p-S.cr)}</u>`:""}</div>`}).join("")}
 function offDet(k){const e=offStato().l.find(e=>e.k===k&&!e.nuova);if(!e)return "";const f=OFF[k],pieno=(f.i<3?SHOP[f.i].p:TP)*f.q,fin=f.i===3&&left().length<f.q,no=e.preso||fin||S.cr<f.p;
 const riga=(n,c,v)=>`<span class="pr" style="--c:${c}"><i></i>${n}<b>${String(v).replace(".",",")}%</b></span>`,pr=f.i===3?TIER.map(t=>riga(t[0],t[2],t[1])).join(""):R.map((r,j)=>riga(r,RC[j],WS[f.i][j])).join("");
-return `<div class="nsh ndt nof" style="--k:${["#b0712f","#2f7de1","#8a3fd1","#0c9c89"][f.i]}"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;draw()">‹</button><h2></h2><span>${fmt(S.cr)} CR</span></div><div class="ndb"><div class="nastro">★ Offerta speciale ★</div><h3>${f.n}</h3><p class="tempo">⏱ Scade tra ${(e.exp-Date.now())/36e5|0}h ${((e.exp-Date.now())%36e5)/6e4|0}m</p><div class="prezzi"><s>${fmt(pieno)}</s><strong>${fmt(f.p)} CR</strong><em>Risparmi ${fmt(pieno-f.p)}</em></div><details><summary>? Probabilità ricompense</summary><p>${pr}</p></details><div class="ndc"><div class="pila">${`<span>${ico(f.i<3?f.i+2:5)}</span>`.repeat(3)}</div><b class="bollo">−${Math.round((1-f.p/pieno)*100)}%</b><b class="quante">×${f.q}</b></div><button class="go" ${no?"disabled":""} onclick="compraOff(${k})">${e.preso?"✓ Presa":fin?"Titoli finiti":S.cr<f.p?"Ti mancano "+fmt(f.p-S.cr):"Conferma · "+fmt(f.p)+" CR"}</button></div></div>`}
+return `<div class="nsh ndt nof" style="--k:${["#b0712f","#2f7de1","#8a3fd1","#0c9c89"][f.i]}"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;draw()">‹</button><h2></h2><span>${fmt(S.cr)} CR</span><button class="casa" type="button" aria-label="Home" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 9.5V21H10v-6h4v6h4.500V9.5"/></svg></button></div><div class="ndb"><div class="nastro">★ Offerta speciale ★</div><h3>${f.n}</h3><p class="tempo">⏱ Scade tra ${(e.exp-Date.now())/36e5|0}h ${((e.exp-Date.now())%36e5)/6e4|0}m</p><div class="prezzi"><s>${fmt(pieno)}</s><strong>${fmt(f.p)} CR</strong><em>Risparmi ${fmt(pieno-f.p)}</em></div><details><summary>? Probabilità ricompense</summary><p>${pr}</p></details><div class="ndc"><div class="pila">${`<span>${ico(f.i<3?f.i+2:5)}</span>`.repeat(3)}</div><b class="bollo">−${Math.round((1-f.p/pieno)*100)}%</b><b class="quante">×${f.q}</b></div><button class="go" ${no?"disabled":""} onclick="compraOff(${k})">${e.preso?"✓ Presa":fin?"Titoli finiti":S.cr<f.p?"Ti mancano "+fmt(f.p-S.cr):"Conferma · "+fmt(f.p)+" CR"}</button></div></div>`}
 CHP[7]={...CHP[2],n:"Chest di Natale",a:"#e8303c",b:"#8a0a14",s:"#3a0206",g0:"#14672f",g1:"#5fe07a",gs:"#0c3a1a",k:"#5a3a00",d:"#ffd34d",bg:"#0e4630",ray:"rgba(255,255,255,.5)",c1:"#ffffff",c2:"#ffd34d",gl:"rgba(255,255,255,.35)",pt:["#ffffff","#ff3b47","#3fd06a"]};
 let xmT=0;
 const xmInfo="4 carte, almeno un’Epica, e 1 titolo";
 const xmFine=new Date(2027,3,2,10).getTime(),xmVia=()=>{const ms=Math.max(0,xmFine-Date.now());return "Va via tra "+(ms/864e5|0)+"g "+(ms%864e5/36e5|0)+"h"};
 function xmCarta(){if(Date.now()>=xmFine)return "";const p=!!S.xmPresa;return `<div class="cht off xm" role="button" tabindex="0" onclick="ndet=14;draw()"><i class="tag">⏱ ${xmVia()}</i><b>Chest di Natale</b><div class="art">${ico(7)}</div><small>${xmInfo}</small><button class="go" ${p?"disabled":""}>${p?"✓ Ritirata":"<span>GRATIS</span>"}</button></div>`}
-function xmDet(){if(Date.now()>=xmFine)return "";const p=!!S.xmPresa;return `<div class="nsh ndt nof xm"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;draw()">‹</button><h2></h2><span>${fmt(S.cr)} CR</span></div><div class="ndb"><div class="nastro">❄ Speciale Natale ❄</div><h3>Chest di Natale</h3><p class="tempo">⏱ ${xmVia()} · 2 aprile alle 10</p><div class="prezzi"><strong>GRATIS</strong></div><p>${xmInfo} · si ritira una volta sola</p><div class="ndc">${ico(7)}</div><button class="go" ${p?"disabled":""} onclick="xmCompra()">${p?"✓ Ritirata":"Apri gratis"}</button></div></div>`}
+function xmDet(){if(Date.now()>=xmFine)return "";const p=!!S.xmPresa;return `<div class="nsh ndt nof xm"><div class="ntop"><button aria-label="Indietro" onclick="ndet=-1;draw()">‹</button><h2></h2><span>${fmt(S.cr)} CR</span><button class="casa" type="button" aria-label="Home" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 9.5V21H10v-6h4v6h4.500V9.5"/></svg></button></div><div class="ndb"><div class="nastro">❄ Speciale Natale ❄</div><h3>Chest di Natale</h3><p class="tempo">⏱ ${xmVia()} · 2 aprile alle 10</p><div class="prezzi"><strong>GRATIS</strong></div><p>${xmInfo} · si ritira una volta sola</p><div class="ndc">${ico(7)}</div><button class="go" ${p?"disabled":""} onclick="xmCompra()">${p?"✓ Ritirata":"Apri gratis"}</button></div></div>`}
 function xmCompra(){if(S.xmPresa||Date.now()>=xmFine)return;showCh(7,()=>{if(S.xmPresa)return null;const t=SHOP[2],g=[pick(t.w),pick(t.w),pick(t.w),pick(t.w)];if(!g.some(x=>x.r>=t.m))g[Math.random()*4|0]=pickMin(t.m,t.w);S.xmPresa=true;g.forEach(c=>S.cards[c.n]=(S.cards[c.n]||0)+1);
 const l=left();if(l.length){const av=TIER.map((t,i)=>l.some(n=>tier(n)===i)?t[1]:0);let x=Math.random()*av.reduce((a,b)=>a+b),j=0;while(x>=av[j]){x-=av[j];j++}const pool=l.filter(n=>tier(n)===j),n=pool[Math.random()*pool.length|0];(S.tt=S.tt||[]).push(n);xmT=n}
 addXp(20);save();draw();return g});lastK=0}
@@ -1334,12 +1343,49 @@ draw()})();
 "Scelta tra formato Telefono e iPad",
 "Musica di sottofondo, da accendere nel Profilo",
 "Tasti più grandi per Pronostici, Negozio, Carte e Statistiche"]}];
-const chiudi=()=>document.getElementById('upd')?.remove();
-function apri(){chiudi();S.upd=VER[0].v;save();document.querySelector('#bupd u')?.remove();const o=document.createElement('div');o.id='upd';o.setAttribute('role','dialog');o.setAttribute('aria-label','Aggiornamenti');
+/* Notizie: aggiungi le nuove in cima. ok:false = voce non confermata */
+const NEWS=[
+{ok:false,d:"22 dicembre 2026",h:"Ferrari, contatti con Horner?",t:"Secondo AutoRacer, la Ferrari avrebbe avviato colloqui diretti con Christian Horner per il ruolo di team principal nel 2027. Nessuna conferma dalle parti.",f:"F1 Chronicle su Yahoo Sports",u:"https://sports.yahoo.com/f1/articles/ferrari-opens-direct-talks-christian-095349278.html"},
+{ok:true,d:"19 dicembre 2026",h:"Ferrari senza team principal",t:"Dopo le dimissioni di Fred Vasseur, Benedetto Vigna guida la squadra ad interim. Il successore non è ancora stato annunciato.",f:"Motorsport Week",u:"https://www.motorsportweek.com/2026/12/19/christian-horner-under-consideration-ferrari-team-principal-reports/"}];
 const IC=['🛍️','⏳','🎄','🏆','✨','📱','🎵','👆'],COL=['#e10600','#f08a00','#1f8a45','#b8860b','#8a3fd1','#2f7de1','#d1307a','#0c9c89'];
-o.innerHTML=`<div><header><button aria-label="Chiudi">‹</button><h2>Paddock News</h2></header><main>${VER.map(x=>`<div class="eroe"><em>Nuovo</em><b>${x.v}</b><span>${x.d}</span><p>${x.t}</p></div>${x.n.map((r,i)=>`<article style="--c:${COL[i%8]};--r:${i*60}ms"><i>${IC[i%8]}</i><p>${r}</p></article>`).join('')}`).join('')}<div class="lavori">🚧 Lavori in corso: altre novità in arrivo</div></main></div>`;
-o.onclick=e=>{if(e.target===o||e.target.closest('button'))chiudi()};document.body.appendChild(o)}
-function metti(){const h=document.querySelector('#hd .hr')||document.getElementById('hd');if(!h||!S.me||document.getElementById('bupd'))return;const b=document.createElement('button');b.id='bupd';b.type='button';b.setAttribute('aria-label','Aggiornamenti');b.innerHTML='<i></i><span>NEWS</span>'+(S.upd===VER[0].v?'':'<u></u>');b.onclick=apri;h.prepend(b)}
+const chiudi=()=>document.getElementById('upd')?.remove();
+const segnaNews=()=>{if(document.querySelector('#upd.pg'))document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.id==='bagg'?'page':'false'))};
+function schermo(titolo,corpo,indietro){chiudi();const o=document.createElement('div');o.id='upd';o.setAttribute('role','dialog');o.setAttribute('aria-label',titolo);
+o.innerHTML=`<div><header>${indietro?'<button class="ind" aria-label="Indietro">‹</button>':''}<h2>${titolo}</h2>${indietro?'<button class="casa" type="button" aria-label="Home" onclick="goHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5.5 9.5V21H10v-6h4v6h4.500V9.5"/></svg></button>':''}</header><main>${corpo}</main></div>`;
+if(indietro)o.querySelector('.ind').onclick=indietro;document.body.appendChild(o);return o}
+/* Notizie automatiche: feed RSS letti tramite rss2json. Per aggiungere una fonte, aggiungi una riga. */
+const FEED=[['Motorsport.com','https://it.motorsport.com/rss/f1/news/'],['FormulaPassion','https://www.formulapassion.it/f1/feed']];
+const OGNI=5*60000,esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let live=[],stato='carico',letto=0,inCorso=false;
+try{live=JSON.parse(localStorage.getItem('sciao-news'))||[]}catch(e){}
+const chiave=()=>live.length?live[0].u:NEWS[0].u;
+const quando=t=>t?new Date(t).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+function lista(){const avviso={carico:'Cerco le ultime notizie…',errore:'Non riesco ad aggiornare le notizie. Riprovo tra poco.',ok:'Aggiornate alle '+new Date(letto).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}[stato];
+const voci=live.length?live.map(x=>`<section class="nz"><h3>${esc(x.h)}</h3><small>${quando(x.t)} · <a href="${esc(x.u)}" target="_blank" rel="noopener">Leggi su ${esc(x.f)}</a></small></section>`):NEWS.map(x=>`<section class="nz"><em class="${x.ok?'':'voce'}">${x.ok?'Notizia':'Voce non confermata'}</em><h3>${x.h}</h3><p>${x.t}</p><small>${x.d} · <a href="${x.u}" target="_blank" rel="noopener">${x.f}</a></small></section>`);
+return `<p class="stato" role="status">${avviso}</p>`+voci.join('')}
+function visto(){S.nws=chiave();save();document.querySelector('#bagg u')?.remove()}
+function ridisegna(){const m=document.querySelector('#upd.pg main');if(m){m.innerHTML=lista();visto();return}
+const b=document.getElementById('bagg');if(b&&S.nws!==chiave()&&!b.querySelector('u'))b.appendChild(document.createElement('u'))}
+async function aggiorna(){if(inCorso||Date.now()-letto<OGNI)return;inCorso=true;
+const r=await Promise.allSettled(FEED.map(async([f,url])=>{const j=await (await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url),{signal:AbortSignal.timeout(12000)})).json();if(j.status!=='ok')throw 0;
+return j.items.filter(i=>/^https?:\/\//.test(i.link)).map(i=>({f,u:i.link,h:new DOMParser().parseFromString(i.title,'text/html').body.textContent,t:Date.parse((i.pubDate||'').replace(' ','T')+'Z')||0}))}));
+const nuove=r.flatMap(x=>x.status==='fulfilled'?x.value:[]).sort((a,b)=>b.t-a.t).slice(0,30);
+inCorso=false;letto=Date.now();
+if(nuove.length){live=nuove;stato='ok';try{localStorage.setItem('sciao-news',JSON.stringify(live))}catch(e){}}else stato='errore';
+ridisegna()}
+setInterval(aggiorna,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)aggiorna()});setTimeout(aggiorna,0);
+function news(){const o=schermo('Paddock News',lista());o.classList.add('pg');o.style.bottom=document.getElementById('nav').offsetHeight+'px';visto();segnaNews();aggiorna()}
+function elenco(){S.upd=VER[0].v;save();document.querySelector('#bupd u')?.remove();
+const o=schermo('Aggiornamenti',VER.map((x,v)=>`<button class="eroe ver" data-v="${v}">${v?'':'<em>Nuovo</em>'}<b>${x.v}</b><span class="piu">Clicca per saperne di più ›</span></button>`).join('')+'<div class="lavori">🚧 Lavori in corso: altre novità in arrivo</div>',chiudi);
+o.querySelectorAll('.ver').forEach(b=>b.onclick=()=>dettaglio(VER[b.dataset.v]))}
+function dettaglio(x){schermo(x.v,`<p class="intro">${x.d} · ${x.t}</p>${x.n.map((r,i)=>`<article style="--c:${COL[i%8]};--r:${i*60}ms"><i>${IC[i%8]}</i><p>${r}</p></article>`).join('')}`,elenco)}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='bagg'&&document.querySelector('#upd.pg'))chiudi()},true);
+window.goHome=()=>{chiudi();ndet=-1;sub=0;nav('home')};
+function metti(){if(!S.me)return;const h=document.querySelector('#hd .hr')||document.getElementById('hd');
+if(h&&!document.getElementById('bupd')){const b=document.createElement('button');b.id='bupd';b.type='button';b.setAttribute('aria-label','Aggiornamenti');b.innerHTML='<i></i><span>UPDATE</span>'+(S.upd===VER[0].v?'':'<u></u>');b.onclick=elenco;h.prepend(b)}
+const n=document.querySelector('#nav>div');
+if(n&&!document.getElementById('bagg')){const b=document.createElement('button');b.id='bagg';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4M7 16h4M14 12h3v4h-3z"/></svg>News'+(S.nws===chiave()?'':'<u></u>');b.onclick=news;n.insertBefore(b,n.lastElementChild)}
+segnaNews()}
 const prima=draw;draw=function(){prima();metti()};metti()})();
 </script>
 </body>

@@ -699,7 +699,7 @@ const fp=n=>(Math.round(n*10)/10).toLocaleString("it-IT");
 const GV=10,GS=5,gm=()=>S.gm??(S.gm=20),serve=p=>Math.max(0,Math.ceil((p-S.cr)/GV)),puo=p=>serve(p)<=gm(),
 paga=p=>{const g=serve(p);S.gm=gm()-g;S.cr+=g*GV-p;if(g)window.sbSpendi?.(g)},
 lbl=(p,t)=>!serve(p)?t:puo(p)?fmt(S.cr)+" CR + "+serve(p)+" 💎":"Ti mancano "+fmt(p-S.cr);
-function gemme(){schermo('Gemme',`<p class="intro">Hai ${gm()} 💎. 1 gemma vale ${GV} crediti. Servono a completare il prezzo di una cassa o a ripristinare la streak.</p><button class="go" onclick="sbEntra()">${window.sbUtente?'✓ Account collegato':'Collega account Google'}</button>${[50,120,300].map(q=>`<button class="go" disabled>${q} 💎 · acquisto in arrivo</button>`).join('')}`,chiudi)}
+function gemme(){schermo('Gemme',`<p class="intro">Hai ${gm()} 💎. 1 gemma vale ${GV} crediti. Servono a completare il prezzo di una cassa o a ripristinare la streak.</p><button class="go" onclick="window.sbEntra?sbEntra():alert('Supabase non si è caricato. Ricarica la pagina dal link github.io.')">${window.sbUtente?'✓ Account collegato':'Collega account Google'}</button>${[50,120,300].map(q=>`<button class="go" disabled>${q} 💎 · acquisto in arrivo</button>`).join('')}`,chiudi)}
 function testCr(){S.cr+=5000000;save();draw()}
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1455,7 +1455,7 @@ const db=supabase.createClient('https://bwqdiojdnfmfcapbdigv.supabase.co','sb_pu
 const metti=n=>{S.gm=n;save();if(S.me)draw()};
 async function sincronizza(){const{data,error}=await db.rpc('saldo_gemme');if(!error)metti(data)}
 db.auth.onAuthStateChange((e,sess)=>{window.sbUtente=sess?.user||null;if(sess)setTimeout(sincronizza,0)});
-window.sbEntra=async()=>{if(window.sbUtente)return;const{error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)alert('Accesso non riuscito')};
+window.sbEntra=async()=>{if(window.sbUtente){alert('Account già collegato: '+window.sbUtente.email);return}try{const{data,error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,skipBrowserRedirect:true}});if(error)throw error;location.assign(data.url)}catch(e){alert('Accesso non riuscito: '+e.message)}};
 window.sbSpendi=async q=>{if(!window.sbUtente)return;await db.rpc('spendi_gemme',{q});sincronizza()};
 })();
 </script>
